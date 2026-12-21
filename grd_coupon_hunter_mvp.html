@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRD Coupon Hunter</title>
+<style>
+:root{--bg:#09090d;--panel:#12121a;--panel2:#191925;--line:#29283a;--text:#f5f3ff;--muted:#a5a1b8;--purple:#8b5cf6;--purple2:#7028d8;--green:#34d399;--red:#fb7185;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25133e 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#4c1d95);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #7028d844}.eyebrow{color:#bda7ff;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:800}.brand h1{font-size:20px;margin:1px 0 0;letter-spacing:.01em}.pill{border:1px solid #59418b;color:#d6c8ff;background:#211638;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:700}
+.hero{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#171322,#101018 68%);margin-bottom:18px}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.1;margin:0 0 9px}.hero p{margin:0;color:var(--muted);max-width:690px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px}.stat strong{font-size:25px;display:block}.stat span{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.field,select,textarea{background:#0d0d14;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;min-width:0}.search{flex:1;min-width:210px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--purple2);color:white;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.secondary{background:#242236;border:1px solid var(--line);color:#e9e4ff}.btn.small{padding:7px 10px;font-size:12px}.stores{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.store{padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coupon{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.coupon-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.store-name{font-size:11px;color:#c4b5fd;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.coupon h4{font-size:17px;margin:5px 0}.code{display:inline-flex;background:#201733;border:1px dashed #7654b6;color:#e8ddff;border-radius:8px;padding:6px 9px;font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.06em;margin:8px 0}.status{font-size:10px;border-radius:99px;padding:5px 8px;font-weight:800;white-space:nowrap}.s-valid{background:#123329;color:#6ee7b7}.s-expired,.s-invalid{background:#3b1821;color:#fda4af}.s-pending{background:#392d13;color:#fcd34d}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:8px 0}.coupon p{color:#c7c3d4;font-size:13px;margin:8px 0}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.empty{padding:36px 20px;text-align:center;border:1px dashed #39354c;border-radius:16px;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+.note{margin-top:18px;padding:12px 14px;border-radius:12px;background:#15131c;border:1px solid #332849;color:#bdb6ce;font-size:11px}
+dialog{width:min(600px,calc(100% - 24px));border:1px solid #4a3a67;border-radius:18px;background:#12121a;color:var(--text);padding:0;box-shadow:0 24px 90px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modal{padding:22px}.modal h3{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.formgrid label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}.formgrid .wide{grid-column:1/-1}.formgrid input,.formgrid select,.formgrid textarea{width:100%}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:680px){.wrap{padding:18px 13px 40px}.top{align-items:flex-start}.pill{display:none}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr}.hero{padding:22px 18px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">%</div><div><div class="eyebrow">Módulo do GRD OS</div><h1>GRD COUPON HUNTER</h1></div></div>
+    <span class="pill">MVP · versão 0.1</span>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Caçador de descontos</div>
+    <h2>Encontre. Organize.<br><span style="color:#b69aff">Economize.</span></h2>
+    <p>Seu painel para guardar cupons, acompanhar condições e não perder oportunidades. Nesta versão, os cupons são adicionados manualmente e ficam salvos neste navegador.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><strong id="total">0</strong><span>Cupons cadastrados</span></div>
+    <div class="stat"><strong id="valid">0</strong><span>Marcados como válidos</span></div>
+    <div class="stat"><strong id="pending">0</strong><span>Aguardando verificação</span></div>
+  </section>
+  <div class="section-head"><h3>Lojas monitoradas</h3><span class="muted">Escopo inicial</span></div>
+  <div class="stores"><span class="store">Shopee</span><span class="store">AliExpress</span><span class="store">Amazon</span><span class="store">Mercado Livre</span></div>
+  <div class="section-head"><h3>Central de cupons</h3><button class="btn" id="addBtn">＋ Adicionar cupom</button></div>
+  <div class="toolbar">
+    <input class="field search" id="search" placeholder="Buscar código, produto ou descrição…">
+    <select id="storeFilter" aria-label="Filtrar por loja"><option value="">Todas as lojas</option><option>Shopee</option><option>AliExpress</option><option>Amazon</option><option>Mercado Livre</option></select>
+    <select id="statusFilter" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="pending">Não verificado</option><option value="valid">Válido</option><option value="expired">Expirado</option><option value="invalid">Inválido</option></select>
+  </div>
+  <div class="grid" id="couponList"></div>
+  <div class="note"><b>Transparência:</b> este MVP não busca cupons diretamente nas lojas nem confirma automaticamente se um código funciona. Um cupom só deve ser marcado como “Válido” depois de ser testado no carrinho ou confirmado por uma fonte confiável. Não informe senhas ou dados de pagamento aqui.</div>
+</div>
+
+<dialog id="couponDialog">
+<form class="modal" id="couponForm">
+  <h3 id="dialogTitle">Adicionar cupom</h3>
+  <div class="formgrid">
+    <label>Loja<select name="store" required><option>Shopee</option><option>AliExpress</option><option>Amazon</option><option>Mercado Livre</option></select></label>
+    <label>Código<input name="code" maxlength="80" placeholder="EX: DESCONTO10"></label>
+    <label class="wide">Nome / produto<input name="title" required maxlength="120" placeholder="Ex.: Cupom para periféricos"></label>
+    <label>Desconto<input name="discount" maxlength="50" placeholder="Ex.: 10% ou R$ 20"></label>
+    <label>Categoria<input name="category" maxlength="60" placeholder="Ex.: Tecnologia"></label>
+    <label>Validade<input name="expiresAt" type="date"></label>
+    <label>Status<select name="status"><option value="pending">Não verificado</option><option value="valid">Válido (já testado)</option><option value="expired">Expirado</option><option value="invalid">Inválido</option></select></label>
+    <label class="wide">Condições<textarea name="terms" rows="2" maxlength="500" placeholder="Compra mínima, produtos participantes, limite de uso…"></textarea></label>
+    <label class="wide">Link da oferta / fonte<input name="sourceUrl" type="url" placeholder="https://…"></label>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn secondary" id="cancelBtn">Cancelar</button><button class="btn" type="submit">Salvar cupom</button></div>
+</form>
+</dialog>
+<script>
+const KEY='grd_coupon_hunter_v01';
+let coupons=load();
+let editing=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(coupons));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const statusNames={pending:'Não verificado',valid:'Válido',expired:'Expirado',invalid:'Inválido'};
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const sf=document.getElementById('storeFilter').value, st=document.getElementById('statusFilter').value;
+ const rows=coupons.filter(c=>(!sf||c.store===sf)&&(!st||c.status===st)&&[c.code,c.title,c.description,c.category,c.terms].join(' ').toLowerCase().includes(q));
+ document.getElementById('total').textContent=coupons.length;
+ document.getElementById('valid').textContent=coupons.filter(c=>c.status==='valid').length;
+ document.getElementById('pending').textContent=coupons.filter(c=>c.status==='pending').length;
+ const list=document.getElementById('couponList');
+ if(!rows.length){list.innerHTML='<div class="empty"><b>Nenhum cupom por aqui ainda.</b>Adicione um cupom manualmente para começar seu catálogo.</div>';return}
+ list.innerHTML=rows.map(c=>`<article class="coupon">
+  <div class="coupon-top"><div><div class="store-name">${esc(c.store)}</div><h4>${esc(c.title)}</h4></div><span class="status s-${c.status}">${statusNames[c.status]}</span></div>
+  ${c.code?`<div class="code">${esc(c.code)}</div>`:'<div class="muted">Sem código — oferta direta</div>'}
+  <div class="meta">${c.discount?`<span>✦ ${esc(c.discount)}</span>`:''}${c.category?`<span>${esc(c.category)}</span>`:''}${c.expiresAt?`<span>Até ${new Date(c.expiresAt+'T12:00:00').toLocaleDateString('pt-BR')}</span>`:''}</div>
+  ${c.terms?`<p>${esc(c.terms)}</p>`:''}
+  <div class="meta"><span>Fonte: ${c.sourceUrl?'link cadastrado':'não informada'}</span>${c.verifiedAt?`<span>Verificado: ${new Date(c.verifiedAt).toLocaleDateString('pt-BR')}</span>`:''}</div>
+  <div class="actions">${c.code?`<button class="btn small" onclick="copyCode('${c.id}')">Copiar código</button>`:''}${c.sourceUrl?`<button class="btn small secondary" onclick="openSource('${c.id}')">Abrir oferta ↗</button>`:''}<button class="btn small secondary" onclick="editCoupon('${c.id}')">Editar</button><button class="btn small secondary" onclick="removeCoupon('${c.id}')">Excluir</button></div>
+ </article>`).join('');
+}
+function openDialog(){document.getElementById('couponDialog').showModal()}
+function resetForm(){editing=null;document.getElementById('couponForm').reset();document.getElementById('dialogTitle').textContent='Adicionar cupom'}
+document.getElementById('addBtn').onclick=()=>{resetForm();openDialog()};
+document.getElementById('cancelBtn').onclick=()=>document.getElementById('couponDialog').close();
+document.getElementById('couponForm').onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target),data=Object.fromEntries(f.entries());
+ if(data.sourceUrl){try{const u=new URL(data.sourceUrl);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('Informe um link HTTP ou HTTPS válido.');return}}
+ const old=editing?coupons.find(c=>c.id===editing):null;
+ const item={...data,id:editing||crypto.randomUUID(),createdAt:old?.createdAt||new Date().toISOString(),verifiedAt:data.status==='valid'?(old?.status==='valid'?old.verifiedAt:new Date().toISOString()):null};
+ if(editing)coupons=coupons.map(c=>c.id===editing?item:c);else coupons.unshift(item);
+ save();document.getElementById('couponDialog').close();resetForm();
+};
+function editCoupon(id){const c=coupons.find(x=>x.id===id);if(!c)return;editing=id;const form=document.getElementById('couponForm');for(const [k,v] of Object.entries(c))if(form.elements[k])form.elements[k].value=v;document.getElementById('dialogTitle').textContent='Editar cupom';openDialog()}
+function removeCoupon(id){if(confirm('Excluir este cupom do seu navegador?')){coupons=coupons.filter(c=>c.id!==id);save()}}
+function copyCode(id){const c=coupons.find(x=>x.id===id);if(c?.code)navigator.clipboard.writeText(c.code).then(()=>alert('Código copiado!')).catch(()=>alert('Não foi possível copiar automaticamente.'))}
+function openSource(id){const c=coupons.find(x=>x.id===id);if(c?.sourceUrl)window.open(c.sourceUrl,'_blank','noopener,noreferrer')}
+['search','storeFilter','statusFilter'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
