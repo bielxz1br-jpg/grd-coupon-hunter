@@ -1,4 +1,3 @@
-netlify/functions/scan-coupons.mjs
 export default async () => {
   const now = new Date().toISOString();
 
